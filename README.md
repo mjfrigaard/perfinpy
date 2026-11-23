@@ -34,6 +34,29 @@ mortgage_payment(principal=480000, annual_rate=0.06, years=30)
 
 Rates go in as decimals (`0.07` is 7%), ratio functions return percents (`30` is 30%), and most functions accept arrays so you can compare options in one call. The user guide has one page for each chapter of the book.
 
+## Related projects
+
+This package is one of four related projects (highlighted below). The [book](https://github.com/mjfrigaard/fm-finance) teaches each formula; [perfinr](https://github.com/mjfrigaard/perfinr) and [perfinpy](https://github.com/mjfrigaard/perfinpy) hold tested R and Python versions of those functions; [wymr](https://github.com/mjfrigaard/wymr) is a Shiny app-package for the five Foundations chapters that calls perfinr. Dotted lines are checks or planned links.
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'fontFamily': 'monospace', 'darkMode':false, 'lineColor':'#888888', 'edgeLabelBackground':'#FFFFFF'}}}%%
+flowchart TD
+    book(["<strong>fm-finance</strong><br>the book"])
+    perfinr("<strong>perfinr</strong><br>R functions")
+    perfinpy("<strong>perfinpy</strong><br>Python functions")
+    wymr("<strong>wymr</strong><br>Shiny app-package")
+    book -->|"formulas"| perfinr
+    book -->|"formulas"| perfinpy
+    book -->|"Foundations chapters"| wymr
+    perfinr -->|"Imports"| wymr
+    perfinr -.->|"cross check"| perfinpy
+    perfinpy -.->|"planned imports"| book
+    style book fill:#FFFFFF,color:#000000,stroke:#333,stroke-width:1px,rx:5,ry:5
+    style perfinr fill:#FFFFFF,color:#000000,stroke:#333,stroke-width:1px,rx:5,ry:5
+    style perfinpy fill:#4CBB9D,color:#FFFFFF,stroke:#333,stroke-width:2px,rx:5,ry:5
+    style wymr fill:#FFFFFF,color:#000000,stroke:#333,stroke-width:1px,rx:5,ry:5
+```
+
 ## Development
 
 ```bash
