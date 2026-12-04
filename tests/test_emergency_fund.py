@@ -32,6 +32,6 @@ def test_monthly_contribution_needed():
 
 
 def test_ef_growth():
-    assert ef_growth(9600, 0.04, 12) == pytest.approx(9984)
+    assert ef_growth(9600, 0.04, 12) == pytest.approx(9991.12, abs=0.01)
     assert ef_growth(9600, 0.04, 0) == 9600
-    assert ef_growth(9600, 0.04, 6) == pytest.approx(9600 * 1.04**0.5)
+    assert ef_growth(9600, 0.04, 6) == pytest.approx(9600 * (1 + 0.04 / 12) ** 6)

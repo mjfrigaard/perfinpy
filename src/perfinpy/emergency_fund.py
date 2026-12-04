@@ -147,10 +147,13 @@ def monthly_contribution_needed(
     return _ceil(remaining / months)
 
 
-def ef_growth(balance: ArrayLike, apy: ArrayLike, months: ArrayLike) -> Numeric:
+def ef_growth(
+    balance: ArrayLike, annual_rate: ArrayLike, months: ArrayLike
+) -> Numeric:
     """Emergency fund balance after earning interest.
 
-    Grows `balance` at `apy` for `months / 12` years. From the
+    Compounds `balance` monthly at `annual_rate / 12` for `months` months.
+    From the
     [Emergency Fund](https://mjfrigaard.github.io/fm-finance/emergency_fund.html)
     chapter.
 
@@ -158,8 +161,8 @@ def ef_growth(balance: ArrayLike, apy: ArrayLike, months: ArrayLike) -> Numeric:
     ----------
     balance
         Starting balance.
-    apy
-        Annual percentage yield, as a decimal.
+    annual_rate
+        Annual interest rate, as a decimal.
     months
         Number of months.
 
@@ -178,10 +181,10 @@ def ef_growth(balance: ArrayLike, apy: ArrayLike, months: ArrayLike) -> Numeric:
     Examples
     --------
     >>> from perfinpy import ef_growth
-    >>> ef_growth(balance=9600, apy=0.04, months=12)
-    9984.0
+    >>> round(ef_growth(balance=9600, annual_rate=0.04, months=12), 2)
+    9991.12
     """
     balance = _as_numeric(balance, "balance")
-    apy = _as_numeric(apy, "apy")
+    annual_rate = _as_numeric(annual_rate, "annual_rate")
     months = _as_numeric(months, "months")
-    return balance * (1 + apy) ** (months / 12)
+    return balance * (1 + annual_rate / 12) ** months

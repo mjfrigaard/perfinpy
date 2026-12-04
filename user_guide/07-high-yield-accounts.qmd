@@ -101,14 +101,14 @@ in_basic = hysa_balance(principal=ef_target, annual_apy=0.0001, years=5)
 ef_target, round(in_hysa, 2), round(in_basic, 2)
 ```
 
-The same \$`{python} f"{ef_target:,.0f}"` fund grows to \$`{python} f"{in_hysa:,.2f}"` in the HYSA and \$`{python} f"{in_basic:,.2f}"` at the big bank, a difference of \$`{python} f"{in_hysa - in_basic:,.0f}"`. Finally, `ef_growth()` from the Emergency Fund chapter does the same math in months, which helps when a goal doesn't land on a whole year:
+The same \$`{python} f"{ef_target:,.0f}"` fund grows to \$`{python} f"{in_hysa:,.2f}"` in the HYSA and \$`{python} f"{in_basic:,.2f}"` at the big bank, a difference of \$`{python} f"{in_hysa - in_basic:,.0f}"`. Finally, `ef_growth()` from the Emergency Fund chapter counts in months and compounds monthly at an annual rate, which helps when a goal doesn't land on a whole year:
 
 ```{python}
 #| label: ef-growth
-ef_growth(balance=ef_target, apy=0.04, months=[12, 18])
+ef_growth(balance=ef_target, annual_rate=0.04, months=[12, 18])
 ```
 
-Twelve months matches `hysa_balance()` with the default one year, and 18 months shows the balance halfway through year two.
+A 4% rate compounded monthly earns a little more than a 4% APY over twelve months, and 18 months shows the balance halfway through year two.
 
 ## Recap
 

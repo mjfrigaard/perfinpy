@@ -24,7 +24,7 @@ Each function answers one of the four questions:
 | `monthly_contribution_needed()` | monthly savings needed to meet a deadline, rounded up | whole dollars (`int`) |
 | `ef_growth()` | balance after interest | dollars |
 
-All four accept arrays. The `apy` argument in `ef_growth()` follows the decimal convention from [Get started](00-get-started.qmd), so `0.04` is 4%.
+All four accept arrays. The `annual_rate` argument in `ef_growth()` follows the decimal convention from [Get started](00-get-started.qmd), so `0.04` is 4%.
 
 ## How big should the fund be?
 
@@ -103,13 +103,13 @@ A high yield savings account (HYSA) pays interest on the fund. Savings accounts 
 
 The bar below shows the balance after a year: the original deposit, plus a thin slice of interest on the end.
 
-![\$9,600 at 4% APY for 12 months: your balance plus interest](assets/emergency-fund-ef-growth-bar-model.png){fig-alt="Bar model: a single bar after 12 months. A long bluish green block is the $9,600 balance, and a thin blue block on the end is $384 of interest, for a total just under $10,000."}
+![\$9,600 at a 4% annual rate for 12 months: your balance plus interest](assets/emergency-fund-ef-growth-bar-model.png){fig-alt="Bar model: a single bar after 12 months. A long bluish green block is the $9,600 balance, and a thin blue block on the end is $391 of interest, for a total just under $10,000."}
 
-`ef_growth()` multiplies the balance by `(1 + apy)` once per year, using a fraction of a year for partial periods:
+`ef_growth()` compounds monthly: it multiplies the balance by `(1 + annual_rate / 12)` once for each month:
 
 ```{python}
 #| label: ef-growth
-grown = ef_growth(balance=target, apy=0.04, months=12)
+grown = ef_growth(balance=target, annual_rate=0.04, months=12)
 grown
 ```
 
@@ -163,7 +163,7 @@ Stretching the deadline from one year to two drops the monthly amount from \$`{p
 * `emergency_fund_target()` doesn't choose the number of months for you. The default of 3 is the low end of the range, so pass a larger `months` for variable income or dependents.
 * `months_to_ef_goal()` and `monthly_contribution_needed()` ignore interest, so they slightly overstate the time and money needed when the fund sits in a HYSA. Both round up and return 0 when the balance already meets the target.
 * `monthly_contribution` and `months` must be greater than 0. A zero raises a `ValueError` instead of returning `inf`.
-* `ef_growth()` assumes the APY stays fixed and nothing goes in or out during the period. Pass the APY as a decimal (`0.04`), not a percent (`4`).
+* `ef_growth()` assumes the rate stays fixed, interest compounds monthly, and nothing goes in or out during the period. Pass the rate as a decimal (`0.04`), not a percent (`4`).
 :::
 
 ## Putting it together
@@ -184,7 +184,7 @@ plan_months = months_to_ef_goal(
     monthly_contribution=plan_monthly,
 )
 plan_share = percent_of_income(expense=plan_monthly, income=3200)
-plan_interest = ef_growth(balance=plan_target, apy=0.04, months=12) - plan_target
+plan_interest = ef_growth(balance=plan_target, annual_rate=0.04, months=12) - plan_target
 pl.DataFrame({
     "step": [
         "target",

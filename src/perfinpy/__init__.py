@@ -87,7 +87,7 @@ from .tracking_spending import (
     subscription_opportunity_cost,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "wealth_formula",
