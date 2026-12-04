@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
-import polars as pl
+from typing import TYPE_CHECKING
+
 from numpy.typing import ArrayLike
 
 from ._checks import Numeric, _annuity_factor, _as_numeric
+
+if TYPE_CHECKING:
+    import polars as pl
 
 
 def apply_rules(df: pl.DataFrame, rules: pl.DataFrame) -> pl.DataFrame:
@@ -50,6 +54,8 @@ def apply_rules(df: pl.DataFrame, rules: pl.DataFrame) -> pl.DataFrame:
     >>> apply_rules(transactions, rules)["Category"].to_list()
     ['Groceries', 'Subscriptions', 'Other']
     """
+    import polars as pl
+
     if not isinstance(df, pl.DataFrame):
         raise TypeError("`df` must be a polars DataFrame.")
     if not isinstance(rules, pl.DataFrame):

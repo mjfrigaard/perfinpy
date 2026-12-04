@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
-from typing import Any
+import sys
+from typing import TYPE_CHECKING, Any
 
-import polars as pl
 from numpy.typing import ArrayLike
 
 from ._checks import Numeric, _as_numeric
+
+if TYPE_CHECKING:
+    import polars as pl
 
 
 def portfolio_return(
@@ -62,8 +65,9 @@ def portfolio_return(
         "stock_return": stock_return,
         "bond_return": bond_return,
     }
+    pl_mod = sys.modules.get("polars")
     s, sr, br = (
-        x if isinstance(x, pl.Expr) else _as_numeric(x, name)
+        x if pl_mod and isinstance(x, pl_mod.Expr) else _as_numeric(x, name)
         for name, x in args.items()
     )
     return s * sr + (1 - s) * br

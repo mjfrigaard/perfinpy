@@ -13,7 +13,6 @@ authors = [{ name = "Martin Frigaard", email = "mjfrigaard@pm.me" }]
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.24",
-    "polars>=1.0",
 ]
 
 [project.urls]
@@ -22,7 +21,8 @@ Repository = "https://github.com/mjfrigaard/perfinpy"
 Book = "https://mjfrigaard.github.io/fm-finance/"
 
 [project.optional-dependencies]
-dev = ["pytest", "pytest-cov", "ruff", "mypy", "rich", "jupyter", "great-docs; python_version >= '3.11'"]
+polars = ["polars>=1.0"]
+dev = ["polars>=1.0", "pytest", "pytest-cov", "ruff", "mypy", "rich", "jupyter", "great-docs; python_version >= '3.11'"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/perfinpy"]

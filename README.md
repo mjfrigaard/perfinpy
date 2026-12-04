@@ -10,7 +10,12 @@
 uv pip install git+https://github.com/mjfrigaard/perfinpy
 ```
 
-`perfinpy` depends on `numpy` and `polars`.
+`perfinpy` depends on `numpy`. `apply_rules()` and polars expressions in
+`portfolio_return()` also need `polars`:
+
+```bash
+uv pip install "perfinpy[polars] @ git+https://github.com/mjfrigaard/perfinpy"
+```
 
 ## Example
 
