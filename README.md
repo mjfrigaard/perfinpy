@@ -4,17 +4,23 @@
 
 ## Installation
 
-`perfinpy` isn't on PyPI. Install the development version from GitHub:
+Install from PyPI:
 
 ```bash
-uv pip install git+https://github.com/mjfrigaard/perfinpy
+uv pip install perfinpy
 ```
 
 `perfinpy` depends on `numpy`. `apply_rules()` and polars expressions in
 `portfolio_return()` also need `polars`:
 
 ```bash
-uv pip install "perfinpy[polars] @ git+https://github.com/mjfrigaard/perfinpy"
+uv pip install "perfinpy[polars]"
+```
+
+Install the development version from GitHub:
+
+```bash
+uv pip install git+https://github.com/mjfrigaard/perfinpy
 ```
 
 ## Example
