@@ -208,3 +208,9 @@ svg.mermaid-js .labelBkg {
 svg.mermaid-js .edgeLabel rect {
   fill: #F5F7F6 !important;
 }
+
+/* Center the README mermaid diagram that the home page script draws */
+div.mermaid > svg {
+  display: block;
+  margin: 0 auto;
+}

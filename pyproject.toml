@@ -22,7 +22,10 @@ Book = "https://mjfrigaard.github.io/fm-finance/"
 
 [project.optional-dependencies]
 polars = ["polars>=1.0"]
-dev = ["polars>=1.0", "pytest", "pytest-cov", "ruff", "mypy", "rich", "jupyter", "great-docs; python_version >= '3.11'"]
+dev = ["polars>=1.0", "pytest", "pytest-cov", "ruff", "mypy", "rich", "jupyter", "great-docs; python_version >= '3.11'", "radon", "callgrove @ git+https://github.com/mjfrigaard/callgrove"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/perfinpy"]
